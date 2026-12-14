@@ -68,6 +68,8 @@ BasketLiDAR enables direct apples-to-apples benchmarking of **monocular RGB-only
 
 ![RGB-only vs LiDAR+RGB Fusion comparison](visualizations/rgb_vs_lidar_comparison.jpg)
 
+- **Comparison Demo Video (30 fps):** [`visualizations/basketlidar_comparison_sns_30fps.mp4`](visualizations/basketlidar_comparison_sns_30fps.mp4) ([Direct download](https://github.com/Keio-CSG/BasketLiDAR/raw/main/visualizations/basketlidar_comparison_sns_30fps.mp4))
+
 ### 1. Inference-Only Head-to-Head (No GT, Same 10 Active Players)
 Evaluated on `day1_measurement3_scene_camera_frame_00754-01276` (172 frames, 17.2 s, `camera3`) using the unified evaluation script [`baselines/eval_rgb_vs_lidar.py`](./baselines/eval_rgb_vs_lidar.py):
 
@@ -133,84 +135,73 @@ pip install -r requirements.txt
 conda create -n basketlidar python=3.11 -y
 conda activate basketlidar
 
-conda basketlidar update -f environment.yml
+pip install -r requirements.txt
 ```
 
 ## Datasets
 
 ### Downloads
 
-The BasketLiDAR dataset is hosted on **Hugging Face**:
+The complete, integrity-verified **BasketLiDAR** dataset is hosted as a **Gated Dataset on Hugging Face**:
 
 - **Hugging Face Dataset:** https://huggingface.co/datasets/keio-csg/BasketLiDAR
 
-Accept the access terms on the Hugging Face dataset page (research use only; access is granted automatically). Then download via the web UI or the Hugging Face CLI:
+Accept the access terms on the Hugging Face dataset page (academic research use only; access is granted automatically). Then download and extract the dataset via the Hugging Face CLI:
 
 ```bash
 pip install -U huggingface_hub
 hf auth login
+
+# Download the full dataset
 hf download keio-csg/BasketLiDAR --repo-type dataset --local-dir ./dataset
+
+cd ./dataset
+# Optional: verify file integrity
+sha256sum -c SHA256SUMS.txt
+
+# Extract RGB & LiDAR BEV image archives (creates frames_img/far-end/ and frames_img/near-end/)
+for f in frames_img/*.tar; do tar -xf "$f"; done
+
+# Decompress raw LiDAR recordings (.lvx2.gz -> .lvx2)
+gunzip -k pointcloud/*.lvx2.gz
 ```
 
 > Downloading and usage imply agreement with the dataset terms of use.  
 > Redistribution is not allowed without permission.
 
-Expected directory layout:
+### Folder Structure
+
+Expected directory layout after extraction:
 
 ```text
-D:.
-└─dataset
-    ├─frames_img
-    │  ├─far-end
-    │  │  ├─camera1
-    │  │  │  ├─day1_measurement3_scene_camera_frame_02524-02832
-    │  │  │  ├─day1_measurement3_scene_camera_frame_03649-04042
-    │  │  │  ├─day1_measurement3_scene_camera_frame_16273-16688
-    |  |  |  ...
-    │  │  ├─camera2
-    │  │  │  ├─day1_measurement3_scene_camera_frame_02524-02832
-    │  │  │  ├─day1_measurement3_scene_camera_frame_03649-04042
-    │  │  │  ├─day1_measurement3_scene_camera_frame_07798-08274
-    |  |  |  ...
-    │  │  ├─camera3
-    │  │  │  ├─day1_measurement3_scene_camera_frame_02524-02832
-    │  │  │  ├─day1_measurement3_scene_camera_frame_03649-04042
-    │  │  │  ├─day1_measurement3_scene_camera_frame_15075-15389
-    |  |  |  ...
-    │  │  └─lidar
-    │  │      ├─day1_measurement3_scene_camera_frame_02524-02832
-    │  │      ├─day1_measurement3_scene_camera_frame_03649-04042
-    │  │      ├─day1_measurement3_scene_camera_frame_07798-08274
-    |  |      ...
-    │  └─near-end
-    │      ├─camera1
-    │      │  ├─day1_measurement1_scene_camera_frame_00523-01000
-    │      │  ├─day1_measurement1_scene_camera_frame_02262-02493
-    │      │  ├─day1_measurement1_scene_camera_frame_06815-07138
-    |      |  ...
-    │      ├─camera3
-    │      │  ├─day1_measurement1_scene_camera_frame_00523-01000
-    │      │  ├─day1_measurement1_scene_camera_frame_06815-07138
-    │      │  ├─day1_measurement1_scene_camera_frame_02262-02493
-    |      |  ...
-    │      ├─lidar
-    │      │  ├─day1_measurement1_scene_camera_frame_00523-01000
-    │      │  ├─day1_measurement1_scene_camera_frame_02262-02493
-    │      │  ├─day1_measurement1_scene_camera_frame_06815-07138
-    |      |  ...
-    │      └─camera2
-    │          ├─day1_measurement1_scene_camera_frame_11757-12355
-    │          ├─day1_measurement1_scene_camera_frame_06815-07138
-    │          ├─day1_measurement1_scene_camera_frame_00523-01000
-    |          ...
-    ├─gt_json
-    │  ├─near_end
-    │  └─far_end
-    ├─pointcloud
-    └─lidar_extrinsics
+dataset/
+|-- frames_img/
+|   |-- far-end/
+|   |   |-- camera1/<sequence>/
+|   |   |-- camera2/<sequence>/
+|   |   |-- camera3/<sequence>/
+|   |   `-- lidar/<sequence>/
+|   `-- near-end/
+|       |-- camera1/<sequence>/
+|       |-- camera2/<sequence>/
+|       |-- camera3/<sequence>/
+|       `-- lidar/<sequence>/
+|-- gt_json/
+|   |-- far_end/*.json
+|   `-- near_end/*.json
+|-- pointcloud/
+|   |-- 1stday_1stmeasure_2024-11-27_11-15-02.lvx2
+|   |-- 1stday_3rdmeasure_2024-11-27_11-49-26.lvx2
+|   `-- 2ndday_2ndmeasure_2024-11-28_11-31-28.lvx2
+|-- lidar_extrinsics/
+|   |-- 1127.npz
+|   `-- 1128.npz
+|-- cam_extrinsics_20241127.json
+|-- cam_intrinsics.json
+`-- ref_position_handy_laser.csv
 ```
 
-<!-- ※TODO: 必要であれば、実際の `tree` 出力に置き換えてください。-->
+> **Calibration note:** Camera intrinsic matrices (`K`) and 5-parameter OpenCV distortion coefficients (`[k1, k2, p1, p2, k3]`) for 3840x2160 frames are provided in [`cam_intrinsics.json`](./cam_intrinsics.json) (and included in the Hugging Face dataset). Livox `.lvx2` in-file extrinsics are zero by recording convention; please apply the matrices in `lidar_extrinsics/`.
 ---
 
 ## LiDAR-based Tracking

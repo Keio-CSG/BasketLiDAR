@@ -1,0 +1,33 @@
+{
+  "description": "Camera intrinsic matrices (K) and OpenCV distortion coefficients [k1, k2, p1, p2, k3] for the 3 Insta360 Ace Pro cameras used in BasketLiDAR (3840x2160 resolution).",
+  "image_width": 3840,
+  "image_height": 2160,
+  "distortion_model": "opencv_plumb_bob_5param",
+  "distortion_order": ["k1", "k2", "p1", "p2", "k3"],
+  "cameras": {
+    "camera1": {
+      "K": [
+        [1652.28388, 0.0, 1935.70302],
+        [0.0, 1640.08172, 1075.17311],
+        [0.0, 0.0, 1.0]
+      ],
+      "dist_coeffs": [-0.05140987, 0.01748709, -0.00054638, 0.00246013, -0.00634029]
+    },
+    "camera2": {
+      "K": [
+        [1637.22099, 0.0, 1936.53930],
+        [0.0, 1626.06543, 1085.46740],
+        [0.0, 0.0, 1.0]
+      ],
+      "dist_coeffs": [-0.04723424, 0.01433632, 0.00083376, 0.00295799, -0.00621069]
+    },
+    "camera3": {
+      "K": [
+        [1626.07893, 0.0, 1940.31291],
+        [0.0, 1615.78810, 1088.17493],
+        [0.0, 0.0, 1.0]
+      ],
+      "dist_coeffs": [-0.04368585, 0.00606696, 0.0004664, 0.00202686, -0.00143657]
+    }
+  }
+}
