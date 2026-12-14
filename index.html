@@ -234,10 +234,10 @@
                 </span>
 
                 <span class="link-block">
-                  <a href="https://docs.google.com/forms/d/e/1FAIpQLSd6OANsu6tYNlkgdh9e_cAlVaKQ2ZllYQ8oufVmo2HjgZWhlQ/viewform" target="_blank"
+                  <a href="https://huggingface.co/datasets/keio-csg/BasketLiDAR" target="_blank"
                   class="external-link button is-normal is-rounded is-dark">
                     <span class="icon"><i class="fas fa-database"></i></span>
-                    <span>Dataset</span>
+                    <span>Dataset (HF)</span>
                   </a>
                 </span>
 
@@ -685,9 +685,10 @@
             <h2 class="title is-3">Dataset Access</h2>
             <div class="content has-text-justified">
               <p>
-                The BasketLiDAR dataset (LiDAR point clouds, synchronized 4K camera images, and annotations) is available <strong>upon request for research purposes</strong>.
-                Please fill in the <a href="https://docs.google.com/forms/d/e/1FAIpQLSd6OANsu6tYNlkgdh9e_cAlVaKQ2ZllYQ8oufVmo2HjgZWhlQ/viewform" target="_blank">dataset request form</a> &mdash; we review and approve requests right away and share a download link.
+                The BasketLiDAR dataset (LiDAR point clouds, synchronized 4K camera images, and annotations) is hosted on <a href="https://huggingface.co/datasets/keio-csg/BasketLiDAR" target="_blank"><strong>Hugging Face (keio-csg/BasketLiDAR)</strong></a> and is available <strong>upon request for research purposes</strong>.
+                Request access directly on the Hugging Face dataset page &mdash; we review and approve requests promptly.
               </p>
+              <pre><code>huggingface-cli download keio-csg/BasketLiDAR --repo-type dataset --local-dir ./dataset</code></pre>
               <ul>
                 <li>The dataset may be used for non-commercial research and academic publications. Redistribution, rehosting or public sharing, in whole or in part, is not allowed without permission from the authors.</li>
                 <li>All code in the <a href="https://github.com/Keio-CSG/BasketLiDAR" target="_blank">GitHub repository</a> (LiDAR BEV detection/tracking, camera-fusion post-processing notebooks, and RGB-only / 3D analytics CLI baselines under <code>baselines/</code>) is released under the MIT License.</li>
