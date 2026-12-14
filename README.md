@@ -6,6 +6,13 @@ It includes synchronized data, baseline notebooks and CLI scripts, and standardi
 - **Paper (ACM MMSports '25):** https://doi.org/10.1145/3728423.3759401 | **arXiv:** https://arxiv.org/abs/2508.15299
 - **Project & Dataset Access:** https://sites.google.com/keio.jp/keio-csg/projects/basket-lidar *(quick request form, approved right away)*
 
+
+
+https://github.com/user-attachments/assets/18842489-45a4-4425-b5e1-3d443c3a5cb6
+
+
+
+
 ## Citation
 
 If you use this dataset in your research, please cite our [paper](https://doi.org/10.1145/3728423.3759401):
