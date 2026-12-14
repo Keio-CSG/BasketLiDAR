@@ -240,6 +240,14 @@
                     <span>Dataset</span>
                   </a>
                 </span>
+
+                <span class="link-block">
+                  <a href="#rgb-vs-lidar"
+                  class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-play-circle"></i></span>
+                    <span>RGB vs. LiDAR Demo</span>
+                  </a>
+                </span>
               </div>
             </div>
           </div>
@@ -582,8 +590,94 @@
   <!-- End results -->
 
 
+  <!-- RGB-Only Baseline & 3D LiDAR Analytics -->
+  <section class="hero is-small is-light" id="rgb-vs-lidar">
+    <div class="hero-body">
+      <div class="container">
+        <div class="columns is-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">RGB-Only Baseline vs. LiDAR Fusion &amp; 3D Analytics</h2>
+
+            <div class="content has-text-justified">
+              <p>
+                Because BasketLiDAR provides synchronized 4K RGB cameras alongside 3D LiDAR and ground-truth tracks, researchers can directly benchmark <strong>monocular RGB-only pipelines</strong> (including vision/LLM sports-analytics workflows) against <strong>LiDAR-only</strong> and <strong>LiDAR&ndash;camera fusion</strong> on identical pro basketball plays.
+                All CLI scripts to reproduce the comparison below are included under <a href="https://github.com/Keio-CSG/BasketLiDAR/tree/main/baselines" target="_blank"><code>baselines/</code></a>.
+              </p>
+            </div>
+
+            <div class="figure-block">
+              <video class="paper-figure" autoplay controls muted loop playsinline preload="metadata" poster="static/images/rgb_vs_lidar_comparison.jpg">
+                <source src="static/videos/rgb_vs_lidar_comparison.mp4" type="video/mp4">
+              </video>
+              <p class="figure-caption">
+                <strong>Inference-only head-to-head (no ground truth, 30 FPS optical-flow interpolated).</strong>
+                <strong>Left:</strong> Zero-calibration RGB-only pipeline (YOLOv11 + ByteTrack + 4-point court homography estimated automatically from white court-line intersections; 17.9 cm mean court projection error, but occlusions split 10 players into 22 track IDs).
+                <strong>Right:</strong> LiDAR + RGB fusion inference stays continuous through heavy traffic (12 total IDs for 10 players) with synchronized 2D tactical court maps, automatic team classification, and ball-handler highlighting.
+              </p>
+            </div>
+
+            <div class="fwltable-card">
+              <div class="table-container">
+                <table class="table is-bordered is-striped is-hoverable is-fullwidth fwltable__table">
+                  <caption class="fwltable__caption"><strong>Single-scene inference-only benchmark (<code>00754-01276</code>, 172 frames, 10 active in-court players, unified evaluator).</strong></caption>
+                  <thead>
+                    <tr>
+                      <th>Pipeline (No GT)</th><th>Recall &uarr;</th><th>Precision &uarr;</th><th>MOTA &uarr;</th><th>IDF1 &uarr;</th><th>IDSW &darr;</th><th>Track IDs (GT=10)</th><th>3D Height (<em>z</em>)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>RGB-Only (YOLO11 + ByteTrack + 4-pt H)</td><td>88.8%</td><td>87.4%</td><td>74.1%</td><td>70.6%</td><td>33</td><td>22</td><td><span class="fwltable-cross">&times;</span></td></tr>
+                    <tr class="is-ours"><td><strong>LiDAR-Only</strong> (BEV Det + Track)</td><td>96.5%</td><td>95.3%</td><td>90.8%</td><td>90.9%</td><td>16</td><td>14</td><td><span class="fwltable-check">&check;</span></td></tr>
+                    <tr class="is-ours"><td><strong>LiDAR + RGB Fusion</strong> (CamFusion)</td><td><strong>96.5%</strong></td><td><strong>95.3%</strong></td><td><strong>90.9%</strong></td><td><strong>94.0%</strong></td><td><strong>15</strong></td><td><strong>12</strong></td><td><span class="fwltable-check">&check;</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="fwltable__note">
+                Reproducible via <code>baselines/rgb_homography_baseline.py</code> and <code>baselines/eval_rgb_vs_lidar.py</code>. Even with accurate 4-point homography (~18 cm court-plane error), perspective occlusions cause 33 ID switches in 17.2 s; LiDAR + RGB fusion raises IDF1 by <strong>+23.4 pt</strong>.
+              </p>
+            </div>
+
+            <div class="content has-text-justified">
+              <h3 class="title is-5">3D LiDAR Player Analytics Baseline</h3>
+              <p>
+                With continuous IDs and direct 3D elevation (<em>z</em><sub>max</sub>) from LiDAR point clouds, per-player physical metrics&mdash;travel distance, sprint speed, standing height, and vertical jump height&mdash;can be extracted directly from inference outputs without manual labeling.
+              </p>
+            </div>
+
+            <div class="fwltable-card">
+              <div class="table-container">
+                <table class="table is-bordered is-striped is-hoverable is-fullwidth fwltable__table">
+                  <caption class="fwltable__caption"><strong>Per-player 3D analytics on a single 17.2 s possession (<code>00754-01276</code>, LiDAR + RGB Fusion).</strong></caption>
+                  <thead>
+                    <tr>
+                      <th>Player (Anonymized)</th><th>Frames</th><th>Distance</th><th>Sprint Speed (p95)</th><th>Standing <em>z</em><sub>med</sub></th><th>Peak <em>z</em><sub>peak</sub> (Jump &Delta;)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Player 1 (Wing)</td><td>165</td><td><strong>34.7 m</strong></td><td>4.5 m/s</td><td>1.89 m</td><td>2.10 m (+21 cm)</td></tr>
+                    <tr class="is-ours"><td>Player 2 (Forward)</td><td>173</td><td>31.4 m</td><td>4.2 m/s</td><td>1.88 m</td><td><strong>2.42 m (+53 cm)</strong></td></tr>
+                    <tr><td>Player 3 (Guard)</td><td>172</td><td>31.0 m</td><td><strong>5.1 m/s</strong></td><td>1.75 m</td><td>1.93 m (+18 cm)</td></tr>
+                    <tr><td>Player 4 (Wing)</td><td>171</td><td>30.2 m</td><td>4.8 m/s</td><td>1.74 m</td><td>1.96 m (+22 cm)</td></tr>
+                    <tr><td>Player 5 (Guard)</td><td>171</td><td>27.8 m</td><td>3.8 m/s</td><td>1.65 m</td><td>1.81 m (+17 cm)</td></tr>
+                    <tr><td>Player 6 (Guard)</td><td>156</td><td>26.6 m</td><td>4.7 m/s</td><td>1.74 m</td><td>1.96 m (+22 cm)</td></tr>
+                    <tr><td>Player 7 (Point Guard)</td><td>150</td><td>26.5 m</td><td>4.9 m/s</td><td>1.70 m</td><td>1.93 m (+23 cm)</td></tr>
+                    <tr><td>Player 8 (Center)</td><td>168</td><td>26.4 m</td><td>3.7 m/s</td><td>1.97 m</td><td>2.17 m (+20 cm)</td></tr>
+                    <tr><td>Player 9 (Guard)</td><td>171</td><td>24.8 m</td><td>4.0 m/s</td><td>1.65 m</td><td>2.00 m (+36 cm)</td></tr>
+                    <tr><td>Player 10 (Center)</td><td>171</td><td>23.2 m</td><td>2.8 m/s</td><td>1.98 m</td><td>2.11 m (+13 cm)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End RGB-only baseline & 3D analytics -->
+
+
   <!-- Dataset access -->
-  <section class="hero is-small is-light" id="dataset-access">
+  <section class="hero is-small is-light section-white" id="dataset-access">
     <div class="hero-body">
       <div class="container">
         <div class="columns is-centered">
@@ -591,12 +685,12 @@
             <h2 class="title is-3">Dataset Access</h2>
             <div class="content has-text-justified">
               <p>
-                The BasketLiDAR dataset (LiDAR point clouds, camera images and annotations) is available <strong>upon request for research purposes</strong>.
-                Please fill in the <a href="https://docs.google.com/forms/d/e/1FAIpQLSd6OANsu6tYNlkgdh9e_cAlVaKQ2ZllYQ8oufVmo2HjgZWhlQ/viewform" target="_blank">dataset request form</a>. Once approved, we will share a download link.
+                The BasketLiDAR dataset (LiDAR point clouds, synchronized 4K camera images, and annotations) is available <strong>upon request for research purposes</strong>.
+                Please fill in the <a href="https://docs.google.com/forms/d/e/1FAIpQLSd6OANsu6tYNlkgdh9e_cAlVaKQ2ZllYQ8oufVmo2HjgZWhlQ/viewform" target="_blank">dataset request form</a> &mdash; we review and approve requests right away and share a download link.
               </p>
               <ul>
                 <li>The dataset may be used for non-commercial research and academic publications. Redistribution, rehosting or public sharing, in whole or in part, is not allowed without permission from the authors.</li>
-                <li>The code in the <a href="https://github.com/Keio-CSG/BasketLiDAR" target="_blank">GitHub repository</a> (point cloud to BEV detection, BEV detection to tracks, and camera-fusion post-processing notebooks) is released under the MIT License.</li>
+                <li>All code in the <a href="https://github.com/Keio-CSG/BasketLiDAR" target="_blank">GitHub repository</a> (LiDAR BEV detection/tracking, camera-fusion post-processing notebooks, and RGB-only / 3D analytics CLI baselines under <code>baselines/</code>) is released under the MIT License.</li>
               </ul>
             </div>
           </div>
@@ -608,7 +702,7 @@
 
 
   <!-- Acknowledgements -->
-  <section class="hero is-small is-light section-white">
+  <section class="hero is-small is-light">
     <div class="hero-body">
       <div class="container">
         <div class="columns is-centered">
