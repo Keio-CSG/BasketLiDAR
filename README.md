@@ -144,12 +144,12 @@ The BasketLiDAR dataset is hosted on **Hugging Face**:
 
 - **Hugging Face Dataset:** https://huggingface.co/datasets/keio-csg/BasketLiDAR
 
-Request access directly on the Hugging Face dataset page (research use only; requests are approved promptly). Once granted, you can download via the web UI or the Hugging Face CLI:
+Accept the access terms on the Hugging Face dataset page (research use only; access is granted automatically). Then download via the web UI or the Hugging Face CLI:
 
 ```bash
 pip install -U huggingface_hub
-huggingface-cli login
-huggingface-cli download keio-csg/BasketLiDAR --repo-type dataset --local-dir ./dataset
+hf auth login
+hf download keio-csg/BasketLiDAR --repo-type dataset --local-dir ./dataset
 ```
 
 > Downloading and usage imply agreement with the dataset terms of use.  
