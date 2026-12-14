@@ -1,1 +1,6 @@
-numpy\npandas\n
+numpy
+pandas
+scipy
+opencv-python
+Pillow
+ultralytics
