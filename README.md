@@ -6,6 +6,7 @@ It includes synchronized data, baseline notebooks and CLI scripts, and standardi
 - **Paper (ACM MMSports '25):** https://doi.org/10.1145/3728423.3759401 | **arXiv:** https://arxiv.org/abs/2508.15299
 - **Project Page:** https://keio-csg.github.io/BasketLiDAR/
 - **Dataset (Hugging Face):** https://huggingface.co/datasets/keio-csg/BasketLiDAR
+- **Pretrained Models (Hugging Face):** https://huggingface.co/keio-csg/BasketLiDAR
 
 
 
@@ -270,5 +271,6 @@ Questions, requests, or collaborations are welcome.
 
 - Project Page: https://keio-csg.github.io/BasketLiDAR/
 - Dataset (Hugging Face): https://huggingface.co/datasets/keio-csg/BasketLiDAR
+- Pretrained Models (Hugging Face): https://huggingface.co/keio-csg/BasketLiDAR
 - Email: **hayashi.ryu430@keio.jp**  
 - Issues: Please open a GitHub issue with a clear title and description.
