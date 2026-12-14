@@ -4,7 +4,8 @@
 It includes synchronized data, baseline notebooks and CLI scripts, and standardized evaluation to facilitate reproducible experiments for **RGB-only**, **LiDAR-only**, and **LiDAR–camera fusion** tracking.
 
 - **Paper (ACM MMSports '25):** https://doi.org/10.1145/3728423.3759401 | **arXiv:** https://arxiv.org/abs/2508.15299
-- **Project & Dataset Access:** https://sites.google.com/keio.jp/keio-csg/projects/basket-lidar *(quick request form, approved right away)*
+- **Project Page:** https://keio-csg.github.io/BasketLiDAR/
+- **Dataset (Hugging Face):** https://huggingface.co/datasets/keio-csg/BasketLiDAR
 
 
 
@@ -139,17 +140,20 @@ conda basketlidar update -f environment.yml
 
 ### Downloads
 
-Access to the dataset is granted upon request for research purposes.
+The BasketLiDAR dataset is hosted on **Hugging Face**:
 
-- Please **contact us** with your name, affiliation, and intended use.  
-  ※ (#contact)
+- **Hugging Face Dataset:** https://huggingface.co/datasets/keio-csg/BasketLiDAR
 
-- Once approved, we will share a **Google Drive link** for download.
+Request access directly on the Hugging Face dataset page (research use only; requests are approved promptly). Once granted, you can download via the web UI or the Hugging Face CLI:
+
+```bash
+pip install -U huggingface_hub
+huggingface-cli login
+huggingface-cli download keio-csg/BasketLiDAR --repo-type dataset --local-dir ./dataset
+```
 
 > Downloading and usage imply agreement with the dataset terms of use.  
 > Redistribution is not allowed without permission.
-
-```
 
 Expected directory layout:
 
@@ -273,6 +277,7 @@ is released **for research and educational purposes only** under the following t
 ## Contact
 Questions, requests, or collaborations are welcome.
 
-- Overview and Dataset request: https://sites.google.com/keio.jp/keio-csg/projects/basket-lidar
+- Project Page: https://keio-csg.github.io/BasketLiDAR/
+- Dataset (Hugging Face): https://huggingface.co/datasets/keio-csg/BasketLiDAR
 - Email: **hayashi.ryu430@keio.jp**  
 - Issues: Please open a GitHub issue with a clear title and description.
